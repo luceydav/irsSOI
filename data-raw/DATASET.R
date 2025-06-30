@@ -1,7 +1,7 @@
 ## code to prepare `DATASET` dataset goes here
 
 # Dictionary
-data_dict <- lapply(2005:2020, get_dict)
+data_dict <- lapply(2005:2020, try(get_dict))
 names(data_dict) <- as.character(2005:2020)
 data_dict <- data_dict[sapply(data_dict, is.null) == FALSE]
 data_dict <- rbindlist(data_dict, use.names = TRUE, fill = TRUE, idcol = "year")
@@ -33,4 +33,5 @@ usethis::use_data(zipcodes, overwrite = TRUE)
 
 # Data
 irs_app_data <-
-  duckdb_load_prepare_soi(state = "CT", path = "~/Documents/Data/irs_zip_soi")
+  duckdb_load_prepare_soi(states = "CT", path = "~/Documents/Data/irs_zip_soi/*.csv.gz")
+usethis::use_data(irs_app_data, overwrite = TRUE)

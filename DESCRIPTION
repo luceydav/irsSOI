@@ -27,14 +27,15 @@ Imports:
     xml2,
     re2,
     janitor,
-    duckplyr,
-    dplyr,
-    stringr
+    stringr,
+    duckdb,
+    arrow,
+    dplyr
 Suggests: 
     knitr,
     rmarkdown,
     testthat (>= 3.0.0)
 VignetteBuilder: knitr
 Depends: 
-    R (>= 2.10)
+    R (>= 3.5)
 Config/testthat/edition: 3
