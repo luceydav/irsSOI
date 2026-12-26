@@ -2,6 +2,7 @@
 
 export("%>%")
 export(download_nber_data)
+export(download_soi)
 export(duckdb_load_prepare_soi)
 export(field_lookup)
 export(group_agg_calc)
@@ -18,14 +19,20 @@ import(DT)
 import(data.table)
 import(htmltools)
 import(plotly)
-importFrom(glue,glue)
-importFrom(glue,glue_data)
+importFrom(glue,
+  glue,
+  glue_data
+)
 importFrom(magrittr,"%>%")
-importFrom(re2,re2_detect)
-importFrom(re2,re2_replace)
-importFrom(re2,re2_which)
-importFrom(rvest,html_node)
-importFrom(rvest,html_text)
+importFrom(re2,
+  re2_detect,
+  re2_replace,
+  re2_which
+)
+importFrom(rvest,
+  html_node,
+  html_text
+)
 importFrom(stats,setNames)
 importFrom(utils,data)
 importFrom(xml2,read_html)

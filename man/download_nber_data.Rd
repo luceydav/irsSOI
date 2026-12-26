@@ -18,6 +18,9 @@ Given years to download and folder path, downloads raw .csv data
 Download time is approximately 1 minute per year and 75MB per year
 (https://www.nber.org/research/data/individual-income-tax-statistics-zip-code-data-soi)
 }
+\details{
+Deprecated: NBER no longer hosts recent files. Use \code{\link[=download_soi]{download_soi()}}.
+}
 \examples{
 \dontrun{library(data.table)
  download_nber_data(start = 2005)}

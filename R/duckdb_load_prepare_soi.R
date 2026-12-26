@@ -101,6 +101,8 @@ duckdb_load_prepare_soi <- function(
     #     )
     #   ) |>
 
+    states <- tolower(states)
+
     con <- DBI::dbConnect(duckdb::duckdb(), dbdir = ":memory:")
     on.exit(DBI::dbDisconnect(con, shutdown = TRUE), add = TRUE)
     query <-
@@ -110,7 +112,7 @@ duckdb_load_prepare_soi <- function(
     data <-
       dplyr::tbl(con, dplyr::sql(query)) |>
       dplyr::filter(!zipcode %in%  c("00000", "99999", "0", "")) |>
-      dplyr::mutate(year = as.integer(substr(filename, 53, 56))) |>
+      dplyr::mutate(year = as.integer(dplyr::sql("regexp_extract(filename, 'zipcode([0-9]{4})', 1)"))) |>
       dplyr::filter(tolower(state) %in% states) |>
       # dplyr::mutate(
       #   year = as.integer(stringr::str_match(filename, "\\d{4}")[, 1])) |>

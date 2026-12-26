@@ -1,6 +1,8 @@
 
 #' Download raw data from NBER and store in designated folder
 #'
+#' Deprecated: NBER no longer hosts recent files. Use [download_soi()].
+#'
 #' @description
 #' Given years to download and folder path, downloads raw .csv data
 #' Download time is approximately 1 minute per year and 75MB per year
@@ -16,6 +18,7 @@
 #'
 #' @export
 download_nber_data <- function(path = "", start_year, end_year) {
+  .Deprecated("download_soi")
 
     # Verify start_year
     if (is.integer(start_year) & !start_year %in% c(2005:2020) ) {

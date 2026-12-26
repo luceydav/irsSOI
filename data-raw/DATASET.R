@@ -31,7 +31,7 @@ keeps <-
 zipcodes <- zipcodes[, keeps, with = FALSE]
 usethis::use_data(zipcodes, overwrite = TRUE)
 
-# Data
+# Data: download any new IRS years first, e.g. download_soi(2023, "~/Documents/Data/irs_zip_soi")
 irs_app_data <-
   duckdb_load_prepare_soi(states = "CT", path = "~/Documents/Data/irs_zip_soi/*.csv.gz")
 usethis::use_data(irs_app_data, overwrite = TRUE)
