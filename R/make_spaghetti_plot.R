@@ -67,7 +67,8 @@ make_spaghetti_plot <- function(data) {
                      ggplot2::aes_string(
                        x = "Year",
                        y = "AGI",
-                       group = col)) +
+                       group = col,
+                       colour = col)) +
        ggplot2::geom_line() +
        ggplot2::geom_point(ggplot2::aes(size = Returns)) +
        # geom_line(,
@@ -78,20 +79,17 @@ make_spaghetti_plot <- function(data) {
        ggplot2::scale_y_continuous(trans = "pseudo_log"
                           #, labels = ks
                           ) +
-       ggplot2::theme(
-         axis.text.x = ggplot2::element_text(
-           angle = 90,
-           vjust = 0.5,
-           hjust = 1
-         ),
-         legend.position = "none"
-       )+
+       ggplot2::guides(size = "none") +
        ggplot2::labs(title = "",
             subtitle = "",
             caption = "Public data via IRS SOI",
             x = "Year",
             y = "Average Income per Cap - Log Scale ($K)") +
-       ggplot2::theme_bw()]
+       ggplot2::theme_bw() +
+       ggplot2::theme(
+         axis.text.x = ggplot2::element_text(angle = 90, vjust = 0.5, hjust = 1),
+         legend.title = ggplot2::element_blank()
+       )]
   )
 
 }
