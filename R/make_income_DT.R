@@ -24,7 +24,7 @@ make_income_DT <- function(data, type = "agi") {
   } else {
     data <- data.table::copy(data) }
 
-  if (length(data$zipcode) < 500) {
+  if ((if ("n_rows" %in% names(data)) sum(data$n_rows) else length(data$zipcode)) < 500) {
     digits <- 3
   } else {
     digits <- 1

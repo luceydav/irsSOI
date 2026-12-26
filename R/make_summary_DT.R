@@ -25,7 +25,7 @@ make_summary_DT <- function(data, type = "agi") {
   }
 
   # Set scale as filtered down to zipcode
-  if (length(data$zipcode) < 500 & type == "agi") {
+  if ((if ("n_rows" %in% names(data)) sum(data$n_rows) else length(data$zipcode)) < 500 & type == "agi") {
     digits <- 3
   } else {
     digits <- 1
@@ -40,7 +40,7 @@ make_summary_DT <- function(data, type = "agi") {
                      1000000,
                    tot_returns = sum(as.numeric(n1), na.rm = TRUE) / 1000000,
                    tot_indiv = sum(as.numeric(n2), na.rm = TRUE) / 1000000,
-                   unique_zips = length(unique(zipcode))
+                   unique_zips = if ("n_zips" %in% names(.SD)) sum(n_zips[!duplicated(geo_id)]) else length(unique(zipcode))
                  ),
                  by = year]
 
@@ -55,7 +55,7 @@ make_summary_DT <- function(data, type = "agi") {
            tot_returns = sum(as.numeric(n1), na.rm = TRUE)
            tot_indiv = sum(as.numeric(n2), na.rm = TRUE)
            area = sum(as.numeric(land_area_in_sqmi), na.rm = TRUE)
-           unique_zips = length(unique(zipcode))
+           unique_zips = if ("n_zips" %in% names(.SD)) sum(n_zips[!duplicated(geo_id)]) else length(unique(zipcode))
            n1 = sum(as.numeric(n1), na.rm = TRUE) / 1000000
            list(
              agi_cap = tot_agi / n1,
